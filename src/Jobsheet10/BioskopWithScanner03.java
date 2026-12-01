@@ -18,10 +18,20 @@ public class BioskopWithScanner03 {
             if (menu==1) {
                 System.out.print("Masukkan nama: ");
                 nama=zae.nextLine();
-                System.out.print("Masukkan baris: ");
-                baris=zae.nextInt();
-                System.out.print("Masukkan kolom: ");
-                kolom=zae.nextInt();
+                do {
+                    System.out.print("Masukkan baris: ");
+                    baris=zae.nextInt();
+                    if (baris<1||baris>penonton.length) {
+                        System.out.println("Error, input ulang...");
+                    }
+                } while (baris<1||baris>penonton.length);
+                do {
+                    System.out.print("Masukkan kolom: ");
+                    kolom=zae.nextInt();
+                    if (kolom<1||kolom>penonton.length) {
+                        System.out.println("Error, input ulang...");
+                    }
+                } while (kolom<1||kolom>penonton.length);
                 zae.nextLine();
                 penonton[baris-1][kolom-1]=nama;
                 
