@@ -18,22 +18,31 @@ public class BioskopWithScanner03 {
             if (menu==1) {
                 System.out.print("Masukkan nama: ");
                 nama=zae.nextLine();
+                boolean gantiKursi=false;
                 do {
-                    System.out.print("Masukkan baris: ");
-                    baris=zae.nextInt();
-                    if (baris<1||baris>penonton.length) {
-                        System.out.println("Error, input ulang...");
+                    do {
+                        System.out.print("Masukkan baris: ");
+                        baris=zae.nextInt();
+                        if (baris<1||baris>penonton.length) {
+                            System.out.println("Error, input ulang...");
+                        }
+                    } while (baris<1||baris>penonton.length);
+                    do {
+                        System.out.print("Masukkan kolom: ");
+                        kolom=zae.nextInt();
+                        if (kolom<1||kolom>penonton.length) {
+                            System.out.println("Error, input ulang...");
+                        }
+                    } while (kolom<1||kolom>penonton.length);
+                    zae.nextLine();
+                    if (penonton[baris-1][kolom-1]==null) {
+                        penonton[baris-1][kolom-1]=nama;
+                        gantiKursi=false;
+                    }else {
+                        System.out.println("Kursi sudah dipilih, pilih kursi ulang...");
+                        gantiKursi=true;
                     }
-                } while (baris<1||baris>penonton.length);
-                do {
-                    System.out.print("Masukkan kolom: ");
-                    kolom=zae.nextInt();
-                    if (kolom<1||kolom>penonton.length) {
-                        System.out.println("Error, input ulang...");
-                    }
-                } while (kolom<1||kolom>penonton.length);
-                zae.nextLine();
-                penonton[baris-1][kolom-1]=nama;
+                } while (gantiKursi==true);
                 
             }else if (menu==2) {
                 for (int i = 0; i < penonton.length; i++) {
