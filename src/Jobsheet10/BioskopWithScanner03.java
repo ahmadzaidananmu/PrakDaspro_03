@@ -4,27 +4,41 @@ public class BioskopWithScanner03 {
     public static void main(String[] args) {
         Scanner zae = new Scanner (System.in);
         int baris,kolom;
-        String nama,pilihan;
+        String nama,pilihan="n";
         String penonton[][] =new String [4][2];
-
-        while (true) {
-            System.out.print("Masukkan nama: ");
-            nama=zae.nextLine();
-            System.out.print("Masukkan baris: ");
-            baris=zae.nextInt();
-            System.out.print("Masukkan kolom: ");
-            kolom=zae.nextInt();
+        
+        int menu;
+        do {
+            System.out.println("=================================");
+            System.out.println("Menu : \n1. Input data penonton\n2. Tampilkan data penonton\n3. Exit");
+            System.out.print("Masukkan pilihan menu : ");
+            menu=zae.nextInt();
             zae.nextLine();
             
-            penonton[baris-1][kolom-1]=nama;
+            if (menu==1) {
+                System.out.print("Masukkan nama: ");
+                nama=zae.nextLine();
+                System.out.print("Masukkan baris: ");
+                baris=zae.nextInt();
+                System.out.print("Masukkan kolom: ");
+                kolom=zae.nextInt();
+                zae.nextLine();
+                penonton[baris-1][kolom-1]=nama;
+                
+            }else if (menu==2) {
+                for (int i = 0; i < penonton.length; i++) {
+                    for (int j = 0; j < penonton[i].length; j++) {
+                        System.out.print(penonton[i][j]+"  ///  ");
+                    }
+                    System.out.println();
+                }
+
+            }else if (menu==3)break;
+            else System.out.println("kode menu salah");
             
-            System.out.print("input penonton lain? (y/n) : ");
+            System.out.print("Kembali ke menu? (y/n) : ");
             pilihan=zae.nextLine();
-            
-            if (pilihan.equalsIgnoreCase("n")) {
-                break;
-            }
-        }
-    zae.close();
+            }while (pilihan.equalsIgnoreCase("y"));
+            zae.close();
     }
 }
