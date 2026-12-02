@@ -30,6 +30,6 @@ public class Siakad03 {
             }
             System.out.println("Mata kuliah "+(i+1)+" : "+totalPerMatkul/nilai.length);
         }
-
+        zae.close();
     }
 }
