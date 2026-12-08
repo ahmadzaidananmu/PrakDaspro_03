@@ -1,5 +1,12 @@
 package Jobsheet11;
 public class Kafe_03 {
+    public static int jumlahMenu() {
+        return 6;
+    }
+    public static void main(String[] args) {
+        menu();
+        System.out.println("Jumlah menu : "+jumlahMenu());
+    }
     public static void menu() {
         System.out.println("===========MENU KAFE ZAE==========");
         System.out.println("1. Kopi ireng\t---\tRp.15,000");
@@ -10,12 +17,5 @@ public class Kafe_03 {
         System.out.println("6. Mie goyeng\t---\tRp.18,000");
         System.out.println("==================================");
         System.out.println("Silahkan pilih menu yang ingin dipesan");
-    }
-    public static int jumlahMenu() {
-        return 6;
-    }
-    public static void main(String[] args) {
-        menu();
-        System.out.println("Jumlah menu : "+jumlahMenu());
     }
 }
