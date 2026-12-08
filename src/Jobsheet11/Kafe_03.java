@@ -1,17 +1,32 @@
 package Jobsheet11;
+import java.util.Scanner;
 public class Kafe_03 {
     public static int jumlahMenu() {
         return 6;
     }
     public static void main(String[] args) {
-        menu("Andi",true);
+        Scanner zaeStr = new Scanner (System.in);
+        Scanner zaeInt = new Scanner (System.in);
+        String nama,isMember;
+        int jamKunjung;
+        System.out.print("Nama : ");
+        nama=zaeStr.nextLine();
+        System.out.print("Member? (y/t): ");
+        isMember=zaeStr.nextLine();
+        System.out.print("jam kunjung : ");
+        jamKunjung=zaeInt.nextInt();
+
+        menu(nama,isMember,jamKunjung);
         System.out.println("Jumlah menu : "+jumlahMenu());
     }
-    public static void menu(String namaPelanggan, boolean isMember) {
+    public static void menu(String namaPelanggan, String isMember, int jamKunjung) {
         System.out.println("Selamat datang "+namaPelanggan+"!");
 
-        if (isMember) {
+        if (isMember.equalsIgnoreCase("y")) {
             System.out.println("Anda adalah member, dapat diskon 10% untuk tiap pembelian");
+        }
+        if (jamKunjung>=14&&jamKunjung<=16) {
+            System.out.println("Happy hour, diskon 20% untuk mminuman");
         }
 
         System.out.println("===========MENU KAFE ZAE==========");
