@@ -14,9 +14,13 @@ public class HitungBalok03 {
         return volume;
     }
 
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
     public static void main(String[] args) {
         Scanner zaeInt = new Scanner(System.in);
-        int p, l, t, L, vol;
+        int p, l, t, L, vol,perm;
 
         System.out.print("Masukkan panjang : ");
         p = zaeInt.nextInt();
@@ -29,6 +33,8 @@ public class HitungBalok03 {
         System.out.println("Luas Persegi Panjang adalah " + L);
         vol = hitungVolume(t, p, l);
         System.out.println("Volume Balok adalah " + vol);
+        perm = hitungLuasPermukaanBalok(p, l, t);
+        System.out.println("Luas Permukaan adalah "+perm);
 
         zaeInt.close();
     }
