@@ -36,7 +36,19 @@ public class Kafe_03 {
             bayar=hitungTotalHarga03(pilihanMenu, banyakItem);
             totalBayar+=bayar;
         }
-        System.out.println("Total harga pesanan anda : "+totalBayar);
+        System.out.print("Masukkan kode promo : ");
+        String kodePromo = zaeStr.nextLine();
+        
+        boolean statusMember = isMember.equalsIgnoreCase("y");
+        
+        int nominalDiskon = hitungDiskon(totalBayar, kodePromo, statusMember);
+        int totalAkhir = totalBayar - nominalDiskon;
+
+        System.out.println("Total harga pesanan anda : " + totalBayar);
+        System.out.println("Besar diskon             : " + nominalDiskon);
+        System.out.println("Total yang harus dibayar : " + totalAkhir);
+        zaeInt.close();
+        zaeStr.close();
     }
 
     public static int hitungTotalHarga03(int pilihanMenu,int banyakItem){
@@ -66,5 +78,22 @@ public class Kafe_03 {
         System.out.println("==================================");
         System.out.println("Silahkan pilih menu yang ingin dipesan");
     }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int persenDiskon = 0;
 
+        if (kodePromo.equals("DISKON50")) {
+            persenDiskon += 50;
+        } else if (kodePromo.equals("DISKON30")) {
+            persenDiskon += 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            persenDiskon += 10;
+        }
+        int diskon = (total * persenDiskon) / 100;
+        return diskon;
+    }
+    
 }
