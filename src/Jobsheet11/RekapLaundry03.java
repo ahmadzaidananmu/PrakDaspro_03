@@ -4,16 +4,16 @@ import java.util.Scanner;
 
 public class RekapLaundry03 {
 
-    static Scanner zaeInt = new Scanner(System.in);
-    static String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+    static Scanner zaeInt = new Scanner (System.in);
+    static Scanner zaeStr = new Scanner (System.in);
 
     // input
     static void inputData(int[][] data, String[] layanan) {
         System.out.println("\n=== INPUT DATA BERAT CUCIAN (kg) ===");
         for (int i = 0; i < layanan.length; i++) {
             System.out.println("Layanan: " + layanan[i]);
-            for (int j = 0; j < hari.length; j++) {
-                System.out.print("  Hari " + hari[j] + " (kg): ");
+            for (int j = 0; j < data[i].length; j++) {
+                System.out.print("  Hari ke-" + (j+1) + " (kg): ");
                 data[i][j] = zaeInt.nextInt();
             }
         }
@@ -23,8 +23,8 @@ public class RekapLaundry03 {
     static void tampilTabel(int[][] data, String[] layanan, int[] harga) {
         System.out.println("\n=== TABEL REKAP BERAT CUCIAN (kg) ===");
         System.out.print("Layanan\t\tHarga/kg\t");
-        for (String h : hari) {
-            System.out.print(h+"\t");
+        for (int j = 0; j < data[0].length; j++) {
+            System.out.print("Hari ke-" + (j + 1) + "\t");
         }
         System.out.println();
 
@@ -32,7 +32,7 @@ public class RekapLaundry03 {
             String tabLayanan = (layanan[i].length()<8)?"\t\t" :"\t";
             String tabHarga = (harga[i] >= 10000) ? "\t" : "\t\t";
             System.out.print(layanan[i]+tabLayanan+"Rp."+harga[i]+tabHarga);
-            for (int j = 0; j < hari.length; j++) {
+            for (int j = 0; j < data[i].length; j++) {
                 System.out.print(data[i][j]+"\t");
             }
             System.out.println();
@@ -102,28 +102,31 @@ public class RekapLaundry03 {
                     + ") = Rp" + pendapatanLayanan);
         }
 
-        System.out.println("Total pendapatan selama 6 hari : Rp" + totalPendapatan);
+        System.out.println("Total pendapatan selama "+data[0].length+" hari : Rp" + totalPendapatan);
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        int[][] data = {
-            {12, 15, 10, 18, 20, 25},
-            {20, 18, 22, 15, 30, 35},
-            {8, 5, 10, 7, 6, 12},
-            {3, 6, 2, 5, 8, 10}
-        };
+        System.out.print("Masukkan jumlah layanan : ");
+        int jumlahLayanan = zaeInt.nextInt();
+        System.out.print("Masukkan jumlah hari    : ");
+        int jumlahHari = zaeInt.nextInt();
 
-        System.out.print("Input ulang data berat cucian? (y/t): ");
-        String jawab = zaeInt.next();
-        if (jawab.equalsIgnoreCase("y")) {
-            inputData(data, layanan);
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+        int[][] data = new int[jumlahLayanan][jumlahHari];
+
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + "       : ");
+            layanan[i] = zaeStr.nextLine();
+            System.out.print("Harga/kg layanan ke-" + (i + 1) + "   : ");
+            harga[i] = zaeInt.nextInt();
         }
+
+        inputData(data, layanan);
 
         tampilTabel(data, layanan, harga);
 
-        System.out.println("\n=== TOTAL BERAT PER LAYANAN (6 HARI) ===");
+        System.out.println("\n=== TOTAL BERAT PER LAYANAN (" + jumlahHari + " HARI) ===");
         for (int i = 0; i < layanan.length; i++) {
             System.out.println("  " + layanan[i] + " : " + totalPerLayanan(data, i) + " kg");
         }
@@ -135,11 +138,12 @@ public class RekapLaundry03 {
         for (int i = 0; i < data.length; i++) {
             totalHariSibuk += data[i][idxSibuk];
         }
-        System.out.println("Hari tersibuk                        : " + hari[idxSibuk]
+        System.out.println("Hari tersibuk                        : Hari ke-" + (idxSibuk + 1)
                 + " (" + totalHariSibuk + " kg)");
 
         tampilPendapatan(data, layanan, harga);
 
         zaeInt.close();
+        zaeStr.close(); 
     }
 }
