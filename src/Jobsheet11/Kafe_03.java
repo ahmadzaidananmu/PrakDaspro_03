@@ -1,9 +1,11 @@
 package Jobsheet11;
 import java.util.Scanner;
 public class Kafe_03 {
+
     public static int jumlahMenu() {
         return 6;
     }
+
     public static void main(String[] args) {
         Scanner zaeStr = new Scanner (System.in);
         Scanner zaeInt = new Scanner (System.in);
@@ -17,8 +19,24 @@ public class Kafe_03 {
         jamKunjung=zaeInt.nextInt();
 
         menu(nama,isMember,jamKunjung);
+
+        System.out.print("Masukkan nomor menu : ");
+        int pilihanMenu=zaeInt.nextInt();
+        System.out.print("Jumlah item dipesan : ");
+        int banyakItem=zaeInt.nextInt();
+
+        int totalBayar=hitungTotalHarga03(pilihanMenu, banyakItem);
+        System.out.println("Total harga pesanan anda : "+totalBayar);
         System.out.println("Jumlah menu : "+jumlahMenu());
     }
+
+    public static int hitungTotalHarga03(int pilihanMenu,int banyakItem){
+        int hargaItems[]={15_000,20_000,22_000,12_000,10_000,18_000};
+
+        int hargaTotal=hargaItems[pilihanMenu-1]*banyakItem;
+        return  hargaTotal;
+    }
+
     public static void menu(String namaPelanggan, String isMember, int jamKunjung) {
         System.out.println("Selamat datang "+namaPelanggan+"!");
 
@@ -39,4 +57,5 @@ public class Kafe_03 {
         System.out.println("==================================");
         System.out.println("Silahkan pilih menu yang ingin dipesan");
     }
+
 }
