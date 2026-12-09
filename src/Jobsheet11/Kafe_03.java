@@ -2,37 +2,46 @@ package Jobsheet11;
 import java.util.Scanner;
 public class Kafe_03 {
 
-    public static int jumlahMenu() {
-        return 6;
-    }
-
     public static void main(String[] args) {
         Scanner zaeStr = new Scanner (System.in);
         Scanner zaeInt = new Scanner (System.in);
         String nama,isMember;
-        int jamKunjung;
+        int jamKunjung,totalBayar=0;
         System.out.print("Nama : ");
         nama=zaeStr.nextLine();
         System.out.print("Member? (y/t): ");
         isMember=zaeStr.nextLine();
         System.out.print("jam kunjung : ");
         jamKunjung=zaeInt.nextInt();
-
+        
         menu(nama,isMember,jamKunjung);
-
-        System.out.print("Masukkan nomor menu : ");
-        int pilihanMenu=zaeInt.nextInt();
-        System.out.print("Jumlah item dipesan : ");
-        int banyakItem=zaeInt.nextInt();
-
-        int totalBayar=hitungTotalHarga03(pilihanMenu, banyakItem);
+        
+        System.out.print("Berapa menu yang ingin dipesan: ");
+        int jumlahMenu=zaeInt.nextInt();
+        
+        
+        for (int i = 0; i < jumlahMenu; i++) {   
+            int bayar;  
+            int pilihanMenu=0;               
+            do {
+                System.out.print("Masukkan nomor menu ke-"+(i+1)+" : ");
+                pilihanMenu=zaeInt.nextInt();
+                if (pilihanMenu<1||pilihanMenu>6) {
+                    System.out.println("Menu tidak tersedia,input ulang..");
+                }
+            } while (pilihanMenu<1||pilihanMenu>6);                     
+            System.out.print("Jumlah menu ke-"+(i+1)+" dipesan : ");
+            int banyakItem=zaeInt.nextInt();
+            
+            bayar=hitungTotalHarga03(pilihanMenu, banyakItem);
+            totalBayar+=bayar;
+        }
         System.out.println("Total harga pesanan anda : "+totalBayar);
-        System.out.println("Jumlah menu : "+jumlahMenu());
     }
 
     public static int hitungTotalHarga03(int pilihanMenu,int banyakItem){
         int hargaItems[]={15_000,20_000,22_000,12_000,10_000,18_000};
-
+        
         int hargaTotal=hargaItems[pilihanMenu-1]*banyakItem;
         return  hargaTotal;
     }
